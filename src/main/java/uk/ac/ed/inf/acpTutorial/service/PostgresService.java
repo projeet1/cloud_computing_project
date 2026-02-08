@@ -44,9 +44,10 @@ public class PostgresService {
     @Transactional
     public String createDroneUsingJdbc(Drone drone) {
         var createDrone = DroneMapper.dtoToEntity(drone);
+
         createDrone.setId(UUID.randomUUID().toString());
 
-        String sql = "INSERT INTO ilp.drones (id, name, cooling, heating, capacity, max_moves, cost_per_move, cost_initial, cost_final, description) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO ilp.drones (id, name, cooling, heating, capacity, max_moves, cost_per_move, cost_initial, cost_final) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         jdbcTemplate.update(connection -> {
             PreparedStatement ps = connection.prepareStatement(sql);
@@ -59,7 +60,7 @@ public class PostgresService {
             ps.setBigDecimal(7, createDrone.getCostPerMove());
             ps.setBigDecimal(8, createDrone.getCostInitial());
             ps.setBigDecimal(9, createDrone.getCostFinal());
-            ps.setString(10, createDrone.getDescription());
+//            ps.setString(10, createDrone.getDescription());
             return ps;
         });
 
